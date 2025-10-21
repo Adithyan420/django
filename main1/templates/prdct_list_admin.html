@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Table</title>
+  <style>
+    table {
+      width: 60%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Description</th>
+       <th>images</th>
+    </tr>
+    <!-- <tr>
+      <td>Product 1</td>
+      <td>00</td>
+      <td>Sample description 1</td>
+    </tr>
+    <tr>
+      <td>Product 2</td>
+      <td>00</td>
+      <td>Sample description 2</td>
+    </tr>
+    <tr>
+      <td>Product 3</td>
+      <td>000</td>
+      <td>Sample description 3</td>
+    </tr> -->
+    {% for i in prdcts %}
+    <tr>
+        <td>{{i.name}}</td>
+        <td>{{i.price}}</td>
+        <td>{{i.desp}}</td>
+        <td><img src="{{i.image.url}}" alt="" width="100px"></td>
+        <td><a href="{% url 'delete_product' i.id %}" onclick="return confirm('are you sure')"><button>delete</button></a>
+        <a href="{% url 'update_product' i.id %}"><button>Edit</button></a>
+        </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

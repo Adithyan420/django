@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Title</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+
+        <!-- Bootstrap CSS v5.2.1 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+     <h1 class='display-5 text-center'>view cart</h1>
+     <div
+        class="table-responsive">
+        <table
+            class="table table-primary" >
+            <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col">subtoatl</th>
+                    <th scope="col">action</th>
+                </tr>
+            </thead>
+            <tbody>
+              {% for item in cart_items %}
+              
+                <tr class="">
+                    <td scope="row">{{item.prodct.name}}</td>
+                    <td>{{item.prodct.price}}</td>
+                    <td>
+                     <a href="{% url 'update_quty' item.id  'decrease' %}"> <button class="btn btn-sm btn-secondary">-</button></a>
+                      {{item.quty}}
+                    <a href="{% url 'update_quty' item.id  'increase' %}"><button class="btn btn-sm btn-secondary">+</button></a>
+                    </td>
+                    <td>{{item.subtotal}}</td>
+                    <td>
+                   <a href="{% url 'remove_cart_item' item.id %}"> <button class="btn btn-sm btn-danger">Remove</button></a>
+                    </td>
+                </tr>
+             {% endfor %}
+            </tbody>
+        </table>
+        <form id="payment_form">
+            <script src="http://checkout.razorpay.com/v1/checkout.js"
+            data-key="{{razorpay_key_id}}"
+            data-amount="{{razorpay_amount}}"
+            data-currency="{{currency}}"
+            data-order-id="{{razorpay_order_id}}"
+            data-buttontext="pay now"
+            data-name="my shop"
+            data-description="cart payment" 
+            data-theme.color="#3399cc">
+
+        </script>
+        <input type="hidden" name="'hidden">
+        </form>
+   
+     </div>
+     
+        <!-- Bootstrap JavaScript Libraries -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"
+        ></script>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>
